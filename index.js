@@ -10,15 +10,16 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use(express.urlencoded({ extended: true}));
 
 app.use("/api/messages", messageRoutes);
 
-// HEALTH CHECK (PRO)
+// HEALTH CHECK 
 app.get("/health", (req, res) => {
   res.json({ status: "API is running" });
 });
 
-// MIDDLEWARE D’ERREUR (TOUJOURS À LA FIN)
+// MIDDLEWARE D’ERREUR 
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;

@@ -2,7 +2,7 @@ import pool from "../db.js";
 
 export const createMessage = async (req, res, next) => {
   try {
-    // 🔒 PROTECTION
+    // PROTECTION
     if (!req.body) {
       return res.status(400).json({
         success: false,
@@ -30,6 +30,6 @@ export const createMessage = async (req, res, next) => {
     });
   } catch (error) {
     console.error("DB ERROR:", error);
-    next(error); // 🔥 passe à error middleware
+    next(error); 
   }
 };
