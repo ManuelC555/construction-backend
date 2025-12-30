@@ -1,16 +1,6 @@
-import pool from "../db.js";
-
-export const createMessage = async (req, res, next) => {
+export const createMessage = async (req, res) => {
   try {
-    // PROTECTION
-    if (!req.body) {
-      return res.status(400).json({
-        success: false,
-        error: "Request body is missing",
-      });
-    }
-
-    const { name, email, message } = req.body;
+    const { name, email, message } = req.body || {};
 
     if (!name || !email || !message) {
       return res.status(400).json({
@@ -19,17 +9,18 @@ export const createMessage = async (req, res, next) => {
       });
     }
 
-    const result = await pool.query(
-      "INSERT INTO messages (name, email, message) VALUES ($1, $2, $3) RETURNING *",
-      [name, email, message]
-    );
+    // TEMPORAIRE : PAS DE DB SUR RENDER
+    console.log("📩 New message received:", { name, email, message });
 
-    res.status(201).json({
+    return res.status(201).json({
       success: true,
-      data: result.rows[0],
+      message: "Message received successfully",
     });
   } catch (error) {
-    console.error("DB ERROR:", error);
-    next(error); 
+    console.error("CONTROLLER ERROR:", error);
+    res.status(500).json({
+      success: false,
+      error: "Internal server error",
+    });
   }
 };
